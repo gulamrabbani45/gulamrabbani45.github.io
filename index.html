@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="Gulam Rabbani — Mechanical Engineering graduate and VDC Designer (Revit & Navisworks) working in HVAC and plumbing coordination in Calgary, Alberta." />
+    <meta name="description" content="Gulam Rabbani, Graduate Student in Mechanical and Manufacturing Engineering at the University of Calgary, with VDC design experience in Revit and Navisworks for HVAC and plumbing coordination in Calgary, Alberta." />
     <link rel="icon" href="data:," />
-    <title>Gulam Rabbani — Mechanical Engineering & VDC Design</title>
+    <title>Gulam Rabbani, Mechanical and Manufacturing Engineering and VDC Design</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
@@ -265,7 +265,7 @@
       .skill-card ul { margin: 14px 0 0; padding: 0; list-style: none; }
       .skill-card li { padding: 7px 0; border-top: 1px dashed var(--line); color: var(--ink-2); font-size: 15.5px; display: flex; justify-content: space-between; gap: 10px; }
       .skill-card li:first-child { border-top: 0; }
-      .skill-card li b { font-family: "Archivo", sans-serif; color: var(--ink); font-weight: 600; white-space: nowrap; }
+      .skill-card li b { font-family: "Archivo", sans-serif; color: var(--ink); font-weight: 600; min-width: 0; }
       .lvl { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-3); white-space: nowrap; padding-top: 3px; }
 
       /* ---------- education / leadership ---------- */
@@ -277,27 +277,6 @@
       .plain-card .row:first-of-type { border-top: 0; padding-top: 2px; }
       .plain-card .row b { font-family: "Archivo", sans-serif; display: block; font-size: 15.5px; }
       .plain-card .row span { color: var(--ink-2); font-size: 15px; }
-
-      /* ---------- publish box ---------- */
-      .publish {
-        background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius);
-        padding: 28px; box-shadow: var(--shadow);
-      }
-      .publish h3 { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
-      .publish p { color: var(--ink-2); margin: 0 0 18px; max-width: 720px; }
-      .steps { counter-reset: step; margin: 0 0 22px; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; }
-      @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } }
-      .steps li { position: relative; padding-left: 42px; color: var(--ink-2); font-size: 15.5px; }
-      .steps li::before {
-        counter-increment: step; content: counter(step);
-        position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%;
-        background: var(--blueprint); color: #dcecfb; font-family: "IBM Plex Mono", monospace;
-        font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center;
-      }
-      .steps li b { color: var(--ink); font-family: "Archivo", sans-serif; }
-      .steps code { font-family: "IBM Plex Mono", monospace; font-size: 13px; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
-      .dl-note { font-size: 14px; color: var(--ink-3); margin-top: 12px; }
-      .dl-note code { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; }
 
       /* ---------- contact / footer ---------- */
       .contact-band {
@@ -316,13 +295,6 @@
       footer { padding: 30px 0 44px; color: var(--ink-3); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
       footer .mono { font-size: 12px; letter-spacing: .05em; }
 
-      .toast {
-        position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 80px);
-        background: var(--ink); color: var(--paper); font-family: "Archivo", sans-serif; font-size: 14px; font-weight: 600;
-        padding: 11px 18px; border-radius: 8px; opacity: 0; transition: all .3s ease; z-index: 60; pointer-events: none;
-        max-width: calc(100vw - 32px); text-align: center;
-      }
-      .toast.show { transform: translate(-50%, 0); opacity: 1; }
     </style>
   </head>
   <body>
@@ -336,7 +308,6 @@
           <a href="#skills">Skills</a>
           <a href="#background">Background</a>
           <a href="#certificates">Certificates</a>
-          <a href="#publish">Publish free</a>
           <a class="cta" href="https://www.linkedin.com/in/gulam-rabbani-174a261aa?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">LinkedIn ↗</a>
         </nav>
       </div>
@@ -347,20 +318,20 @@
       <div class="hero">
         <div class="sheet">
           <div class="sheet-img">
-            <img class="hero-art" src="assets/blueprint.webp" alt="Blueprint-style drawing of ceiling HVAC ductwork on threaded-rod hangers, with a plenum box and grille — the systems Gulam models and coordinates in Revit" />
+            <img class="hero-art" src="assets/blueprint.webp" alt="Blueprint style drawing of ceiling HVAC ductwork on threaded rod hangers, with a plenum box and grille, the systems Gulam models and coordinates in Revit" />
             <div class="sheet-head">
               <img class="portrait" src="assets/headshot.jpg" alt="Professional headshot of Gulam Rabbani in a blazer against a neon background with blue and pink lights and studio lighting" />
               <div>
-                <p class="dwg">Dwg. GR-2026 · Portfolio · Rev. A</p>
+                <p class="dwg">Dwg. GR 2026 · Portfolio · Rev. A</p>
                 <h1>Gulam Rabbani</h1>
-                <p class="role">Mechanical engineering graduate designing and coordinating building systems in Revit &amp; Navisworks — HVAC and plumbing that actually fit on site.</p>
+                <p class="role">Graduate Student, Mechanical and Manufacturing Engineering, University of Calgary. I design and coordinate building systems in Revit and Navisworks, with HVAC and plumbing that actually fit on site.</p>
               </div>
             </div>
           </div>
           <dl class="titleblock">
-            <div><dt>Current role</dt><dd>VDC Designer, Co-op</dd></div>
-            <div><dt>Employer</dt><dd>Modern Niagara Construction Service</dd></div>
-            <div><dt>Discipline</dt><dd>Mechanical — HVAC &amp; Plumbing</dd></div>
+            <div><dt>Current role</dt><dd>Graduate Student</dd></div>
+            <div><dt>University</dt><dd>University of Calgary</dd></div>
+            <div><dt>Program</dt><dd>Mechanical and Manufacturing Engineering</dd></div>
             <div><dt>Based in</dt><dd>Calgary, Alberta</dd></div>
           </dl>
         </div>
@@ -377,7 +348,7 @@
           </a>
         </div>
 
-        <p class="lede">I’m a mechatronics engineering graduate from RUET, now working as a <strong>VDC Designer co-op at Modern Niagara</strong> in Calgary. My day-to-day is mechanical BIM: placing hangers and sleeves, sizing and connecting ductwork, annotating drawings, and finding clashes in Navisworks before they become change orders on site.</p>
+        <p class="lede">I’m a mechatronics engineering graduate from RUET and a <strong>Graduate Student in Mechanical and Manufacturing Engineering at the University of Calgary</strong>. From May 2026 to Dec 2026, I worked as a <strong>VDC Designer intern at Modern Niagara</strong> in Calgary. My day to day work was mechanical BIM: placing hangers and sleeves, sizing and connecting ductwork, annotating drawings, and finding clashes in Navisworks before they become change orders on site.</p>
       </div>
 
       <!-- ================= EXPERIENCE ================= -->
@@ -385,11 +356,11 @@
         <div class="sec-head"><span class="sec-no">01</span><h2>Experience</h2></div>
         <div class="sec-rule"></div>
         <div class="xp">
-          <div class="xp-item current">
-            <h3>VDC Designer — Co-op</h3>
+          <div class="xp-item">
+            <h3>VDC Designer Internship</h3>
             <div class="xp-org">Modern Niagara Construction Service · Calgary</div>
-            <div class="xp-when">CURRENT ROLE</div>
-            <p>Mechanical BIM modelling and coordination on live construction projects, including the <strong>QEII Halifax Infirmary Expansion</strong>, the Mount View Health Complex, Smith School, and Bethany in Calgary. Daily work in <strong>Revit 2024</strong> — hangers, sleeves, duct and pipe modelling, annotation and dimensioning, view templates — and <strong>Navisworks</strong> for clash detection and multi-system coordination.</p>
+            <div class="xp-when">MAY 2026 TO DEC 2026</div>
+            <p>Mechanical BIM modelling and coordination on live construction projects, including the <strong>QEII Halifax Infirmary Expansion</strong>, the Mount View Health Complex, Smith School, and Bethany in Calgary. Daily work in <strong>Revit 2024</strong> covered hangers, sleeves, duct and pipe modelling, annotation and dimensioning, and view templates, with <strong>Navisworks</strong> used for clash detection and coordination across multiple systems.</p>
           </div>
         </div>
       </section>
@@ -409,35 +380,35 @@
           </div>
           <dl class="pwo">
             <dt>Problem</dt>
-            <dd>A major hospital expansion where every mechanical system — duct, pipe, and the trades around them — has to be modelled, supported, and coordinated clash-free before it reaches the site.</dd>
+            <dd>A major hospital expansion where every mechanical system, including duct, pipe, and the trades around them, has to be modelled, supported, and coordinated without clashes before it reaches the site.</dd>
             <dt>Outcome</dt>
-            <dd>Coordinated mechanical models handed over with clashes against other systems found in Navisworks and resolved — <strong>geometry and data both checked</strong>, not just how it looks in 3D.</dd>
+            <dd>Coordinated mechanical models handed over with clashes against other systems found in Navisworks and resolved, with <strong>geometry and data both checked</strong>, not just how it looks in 3D.</dd>
           </dl>
           <p class="sans" style="font-weight:700; font-size:15px; margin:20px 0 4px;">What I designed &amp; coordinated</p>
           <ul class="work-list">
-            <li><strong>Grille resizing</strong> — changed grille sizes to match the drawings</li>
-            <li><strong>Plenum boxes &amp; main-duct connections</strong> — placed plenum boxes and connected them to the main duct</li>
-            <li><strong>Fire dampers</strong> — placed fire dampers in the duct runs</li>
-            <li><strong>Fire damper rerouting</strong> — rerouted fire dampers where the coordination required it</li>
-            <li><strong>Clearance boxes</strong> — placed clearance boxes so maintenance access around the systems is protected</li>
-            <li><strong>Clash checking</strong> — checked the model for possible clashes before they reached the field</li>
-            <li><strong>Hangers</strong> — placed hangers and supports across the mechanical systems</li>
-            <li><strong>Clash detection &amp; coordination in Navisworks</strong> — ran clash detection against other systems and coordinated the resolutions</li>
-            <li><strong>Annotation &amp; dimensioning</strong> — duct and pipe documentation for the drawing set</li>
-            <li><strong>View templates</strong> — created views and view templates in Revit 2024</li>
+            <li><strong>Grille resizing</strong>: changed grille sizes to match the drawings</li>
+            <li><strong>Plenum boxes &amp; main duct connections</strong>: placed plenum boxes and connected them to the main duct</li>
+            <li><strong>Fire dampers</strong>: placed fire dampers in the duct runs</li>
+            <li><strong>Fire damper rerouting</strong>: rerouted fire dampers where the coordination required it</li>
+            <li><strong>Clearance boxes</strong>: placed clearance boxes so maintenance access around the systems is protected</li>
+            <li><strong>Clash checking</strong>: checked the model for possible clashes before they reached the field</li>
+            <li><strong>Hangers</strong>: placed hangers and supports across the mechanical systems</li>
+            <li><strong>Clash detection &amp; coordination in Navisworks</strong>: ran clash detection against other systems and coordinated the resolutions</li>
+            <li><strong>Annotation &amp; dimensioning</strong>: duct and pipe documentation for the drawing set</li>
+            <li><strong>View templates</strong>: created views and view templates in Revit 2024</li>
           </ul>
           <div class="proj-photos three">
             <figure class="g-item">
-              <img src="assets/qeii-coordination-1.jpg" width="1610" height="1025" loading="lazy" alt="3D section-box view of the QEII coordinated mechanical model — large blue main duct runs routing through the building section with pipes and other systems around them" />
-              <figcaption><div class="g-title">Coordinated mechanical model</div><div class="g-meta">MAIN DUCT ROUTING THROUGH THE BUILDING SECTION · TAP TO VIEW FULL-SIZE</div></figcaption>
+              <img src="assets/qeii-coordination-1.jpg" width="1610" height="1025" loading="lazy" alt="3D section box view of the QEII coordinated mechanical model, large blue main duct runs routing through the building section with pipes and other systems around them" />
+              <figcaption><div class="g-title">Coordinated mechanical model</div><div class="g-meta">MAIN DUCT ROUTING THROUGH THE BUILDING SECTION · TAP TO VIEW FULL SIZE</div></figcaption>
             </figure>
             <figure class="g-item">
               <img src="assets/qeii-coordination-2.jpg" width="1310" height="992" loading="lazy" alt="3D view inside a QEII room showing overhead ductwork on hangers and supports, a structural column, and duct connections dropping to floor level" />
-              <figcaption><div class="g-title">Ductwork, hangers and connections</div><div class="g-meta">COORDINATED AROUND STRUCTURE · TAP TO VIEW FULL-SIZE</div></figcaption>
+              <figcaption><div class="g-title">Ductwork, hangers and connections</div><div class="g-meta">COORDINATED AROUND STRUCTURE · TAP TO VIEW FULL SIZE</div></figcaption>
             </figure>
             <figure class="g-item">
               <img src="assets/qeii-coordination-3.jpg" width="1193" height="987" loading="lazy" alt="3D view of QEII duct runs on hanger rods and supports, with translucent clearance boxes around the systems protecting maintenance access" />
-              <figcaption><div class="g-title">Clearance boxes for maintenance access</div><div class="g-meta">CLEARANCE VOLUMES AROUND THE DUCTWORK · TAP TO VIEW FULL-SIZE</div></figcaption>
+              <figcaption><div class="g-title">Clearance boxes for maintenance access</div><div class="g-meta">CLEARANCE VOLUMES AROUND THE DUCTWORK · TAP TO VIEW FULL SIZE</div></figcaption>
             </figure>
           </div>
           <div class="tools">
@@ -455,24 +426,24 @@
           </div>
           <dl class="pwo">
             <dt>Problem</dt>
-            <dd>Wall penetrations have to land in exactly the right place — a sleeve in the wrong spot means coring, patching, and lost clearance for everything passing through it, and duct and pipe routing has to be checked against the systems around it before it reaches the site.</dd>
+            <dd>Wall penetrations have to land in exactly the right place: a sleeve in the wrong spot means coring, patching, and lost clearance for everything passing through it, and duct and pipe routing has to be checked against the systems around it before it reaches the site.</dd>
             <dt>My work</dt>
             <dd>I helped <strong>place the wall sleeving</strong>, <strong>checked clash detection</strong>, and worked on <strong>coordination</strong> of the mechanical model.</dd>
           </dl>
           <p class="sans" style="font-weight:700; font-size:15px; margin:20px 0 4px;">What I designed &amp; coordinated</p>
           <ul class="work-list">
-            <li><strong>Wall sleeving</strong> — placed sleeves where mechanical systems pass through walls, positioned so clearances hold</li>
-            <li><strong>Clash detection</strong> — checked the mechanical model for clashes in Navisworks</li>
-            <li><strong>Coordination</strong> — coordinated duct and pipe routing with the surrounding systems</li>
+            <li><strong>Wall sleeving</strong>: placed sleeves where mechanical systems pass through walls, positioned so clearances hold</li>
+            <li><strong>Clash detection</strong>: checked the mechanical model for clashes in Navisworks</li>
+            <li><strong>Coordination</strong>: coordinated duct and pipe routing with the surrounding systems</li>
           </ul>
           <div class="proj-photos">
             <figure class="g-item">
-              <img src="assets/bethany-care-coordination-1.jpg" width="1010" height="930" loading="lazy" alt="3D coordination view of the Bethany Care mechanical model — colour-coded ductwork, piping and hangers routed through the ceiling space" />
-              <figcaption><div class="g-title">Coordinated mechanical model</div><div class="g-meta">DUCT, PIPE AND HANGERS IN THE CEILING SPACE · TAP TO VIEW FULL-SIZE</div></figcaption>
+              <img src="assets/bethany-care-coordination-1.jpg" width="1010" height="930" loading="lazy" alt="3D coordination view of the Bethany Care mechanical model, colour coded ductwork, piping and hangers routed through the ceiling space" />
+              <figcaption><div class="g-title">Coordinated mechanical model</div><div class="g-meta">DUCT, PIPE AND HANGERS IN THE CEILING SPACE · TAP TO VIEW FULL SIZE</div></figcaption>
             </figure>
             <figure class="g-item">
-              <img src="assets/bethany-care-coordination-2.jpg" width="1318" height="911" loading="lazy" alt="Wider 3D coordination view of the Bethany Care ceiling space, showing clash-checked duct and pipe routing running the length of the floor" />
-              <figcaption><div class="g-title">Clash-checked routing above the ceiling</div><div class="g-meta">COORDINATION VIEW · TAP TO VIEW FULL-SIZE</div></figcaption>
+              <img src="assets/bethany-care-coordination-2.jpg" width="1318" height="911" loading="lazy" alt="Wider 3D coordination view of the Bethany Care ceiling space, showing clash checked duct and pipe routing running the length of the floor" />
+              <figcaption><div class="g-title">Clash checked routing above the ceiling</div><div class="g-meta">COORDINATION VIEW · TAP TO VIEW FULL SIZE</div></figcaption>
             </figure>
           </div>
           <div class="tools">
@@ -490,27 +461,27 @@
           </div>
           <dl class="pwo">
             <dt>Problem</dt>
-            <dd>Duct runs crossing in the same ceiling space clash with each other — left unresolved, they become rework on site.</dd>
+            <dd>Duct runs crossing in the same ceiling space clash with each other; left unresolved, they become rework on site.</dd>
             <dt>My work</dt>
             <dd>I was tasked with <strong>solving clashes between the ducts</strong>; I worked through the clashes and resolved them <strong>with my supervisor’s advice</strong>.</dd>
           </dl>
           <p class="sans" style="font-weight:700; font-size:15px; margin:20px 0 4px;">What I designed &amp; coordinated</p>
           <ul class="work-list">
-            <li><strong>Duct clash resolution</strong> — identified where duct runs clashed with each other and reworked the routing</li>
-            <li><strong>Supervisor-guided coordination</strong> — resolved the clashes following my supervisor’s advice and checked the new routes against the surrounding systems</li>
+            <li><strong>Duct clash resolution</strong>: identified where duct runs clashed with each other and reworked the routing</li>
+            <li><strong>Coordination with supervisor guidance</strong>: resolved the clashes following my supervisor’s advice and checked the new routes against the surrounding systems</li>
           </ul>
           <div class="proj-photos three">
             <figure class="g-item">
-              <img src="assets/mount-view-coordination-1.jpg" width="1699" height="1067" loading="lazy" alt="Close 3D view of colour-coded duct runs at Mount View Health Complex crossing and weaving around each other in the ceiling space" />
-              <figcaption><div class="g-title">Duct runs crossing in the ceiling space — clashes to resolve</div><div class="g-meta">DUCT-TO-DUCT CLASHES · TAP TO VIEW FULL-SIZE</div></figcaption>
+              <img src="assets/mount-view-coordination-1.jpg" width="1699" height="1067" loading="lazy" alt="Close 3D view of colour coded duct runs at Mount View Health Complex crossing and weaving around each other in the ceiling space" />
+              <figcaption><div class="g-title">Duct runs crossing in the ceiling space, clashes to resolve</div><div class="g-meta">DUCT TO DUCT CLASHES · TAP TO VIEW FULL SIZE</div></figcaption>
             </figure>
             <figure class="g-item">
-              <img src="assets/mount-view-coordination-2.jpg" width="1861" height="1035" loading="lazy" alt="Wider 3D view of the coordinated duct network at Mount View Health Complex, with colour-coded duct systems routed around each other" />
-              <figcaption><div class="g-title">Coordinated duct network after clash resolution</div><div class="g-meta">COORDINATED ROUTING · TAP TO VIEW FULL-SIZE</div></figcaption>
+              <img src="assets/mount-view-coordination-2.jpg" width="1861" height="1035" loading="lazy" alt="Wider 3D view of the coordinated duct network at Mount View Health Complex, with colour coded duct systems routed around each other" />
+              <figcaption><div class="g-title">Coordinated duct network after clash resolution</div><div class="g-meta">COORDINATED ROUTING · TAP TO VIEW FULL SIZE</div></figcaption>
             </figure>
             <figure class="g-item">
               <img src="assets/mount-view-coordination-3.jpg" width="1357" height="777" loading="lazy" alt="3D view of Mount View Health Complex ductwork routed through the steel roof trusses, coordinated around the structure" />
-              <figcaption><div class="g-title">Ductwork coordinated through the roof structure</div><div class="g-meta">ROUTING THROUGH THE STEEL TRUSSES · TAP TO VIEW FULL-SIZE</div></figcaption>
+              <figcaption><div class="g-title">Ductwork coordinated through the roof structure</div><div class="g-meta">ROUTING THROUGH THE STEEL TRUSSES · TAP TO VIEW FULL SIZE</div></figcaption>
             </figure>
           </div>
           <div class="tools">
@@ -538,12 +509,12 @@
 
       <!-- ================= DESIGN ARCHIVE ================= -->
       <section id="archive">
-        <div class="sec-head"><span class="sec-no">03</span><h2>Design archive — SolidWorks projects</h2></div>
+        <div class="sec-head"><span class="sec-no">03</span><h2>Design archive: SolidWorks projects</h2></div>
         <div class="sec-rule"></div>
-        <p class="sec-sub">Every project photo from my earlier Google Sites portfolio, brought over at the full resolution Google has for them — the SolidWorks modelling and rendering work from my RUET years, before the move into Revit and VDC. Most are HD at 1280 px wide; two early renders (wheel loader and horse cart) were only ever saved smaller on the old site, so they’re shown at their original size rather than upscaled. Tap any photo to view it full-size.</p>
+        <p class="sec-sub">Every project photo from my earlier Google Sites portfolio, brought over at the full resolution Google has for them: the SolidWorks modelling and rendering work from my RUET years, before the move into Revit and VDC. Most are HD at 1280 px wide; two early renders (wheel loader and horse cart) were only ever saved smaller on the old site, so they’re shown at their original size rather than upscaled. Tap any photo to view it full size.</p>
         <div class="gallery">
           <figure class="g-item">
-            <img src="assets/proj-ogrodoot-rover.jpg" width="1280" height="888" loading="lazy" alt="Render of the Ogrodoot Rover v1.0 — a six-wheeled Mars-style rover with a robotic arm, designed for the International Rover Design Challenge 2021" />
+            <img src="assets/proj-ogrodoot-rover.jpg" width="1280" height="888" loading="lazy" alt="Render of the Ogrodoot Rover v1.0, a six wheeled Mars style rover with a robotic arm, designed for the International Rover Design Challenge 2021" />
             <figcaption><div class="g-title">Ogrodoot Rover v1.0</div><div class="g-meta">TEAM OGRODOOT · INTERNATIONAL ROVER DESIGN CHALLENGE 2021</div></figcaption>
           </figure>
           <figure class="g-item">
@@ -567,27 +538,27 @@
             <figcaption><div class="g-title">UV Disinfecting Box</div><div class="g-meta">ACRYLIC · UV LIGHT · SOLIDWORKS VISUALIZE · 2022</div></figcaption>
           </figure>
           <figure class="g-item">
-            <img src="assets/proj-jeep.jpg" width="1142" height="1080" loading="lazy" alt="SolidWorks render of a red open-top jeep with a star on the bonnet" />
+            <img src="assets/proj-jeep.jpg" width="1142" height="1080" loading="lazy" alt="SolidWorks render of a red open top jeep with a star on the bonnet" />
             <figcaption><div class="g-title">Jeep</div><div class="g-meta">SOLIDWORKS ’19 · PHOTOVIEW 360</div></figcaption>
           </figure>
           <figure class="g-item">
-            <img src="assets/proj-horse-cart.jpg" width="523" height="600" loading="lazy" alt="SolidWorks render of a horse-drawn cart with a canopy roof and large spoked wheels" />
-            <figcaption><div class="g-title">Horse Cart</div><div class="g-meta">SOLIDWORKS ’19 · PHOTOVIEW 360 · ORIGINAL 523 × 600 — THE ONLY SIZE ON THE OLD SITE</div></figcaption>
+            <img src="assets/proj-horse-cart.jpg" width="523" height="600" loading="lazy" alt="SolidWorks render of a horse drawn cart with a canopy roof and large spoked wheels" />
+            <figcaption><div class="g-title">Horse Cart</div><div class="g-meta">SOLIDWORKS ’19 · PHOTOVIEW 360 · ORIGINAL 523 × 600, THE ONLY SIZE ON THE OLD SITE</div></figcaption>
           </figure>
           <figure class="g-item">
-            <img src="assets/proj-bench-vice.jpg" width="1280" height="936" loading="lazy" alt="Render of a green bench vice with a threaded screw and T-handle" />
+            <img src="assets/proj-bench-vice.jpg" width="1280" height="936" loading="lazy" alt="Render of a green bench vice with a threaded screw and T handle" />
             <figcaption><div class="g-title">Bench Vice</div><div class="g-meta">SOLIDWORKS VISUALIZE · 2024</div></figcaption>
           </figure>
           <figure class="g-item">
-            <img src="assets/proj-cooling-fan.jpg" width="1280" height="894" loading="lazy" alt="Render of a square cooling fan with blue blades inside a polished copper-coloured frame" />
+            <img src="assets/proj-cooling-fan.jpg" width="1280" height="894" loading="lazy" alt="Render of a square cooling fan with blue blades inside a polished copper coloured frame" />
             <figcaption><div class="g-title">Cooling Fan</div><div class="g-meta">SOLIDWORKS VISUALIZE · 2023</div></figcaption>
           </figure>
           <figure class="g-item">
-            <img src="assets/proj-cast-part.jpg" width="1280" height="834" loading="lazy" alt="Render of a pink cast-iron machine part with a cylindrical boss and cross-shaped top" />
+            <img src="assets/proj-cast-part.jpg" width="1280" height="834" loading="lazy" alt="Render of a pink cast iron machine part with a cylindrical boss and cross shaped top" />
             <figcaption><div class="g-title">Cast Part Study</div><div class="g-meta">CAST IRON · SOLIDWORKS VISUALIZE · 2023</div></figcaption>
           </figure>
           <figure class="g-item">
-            <img src="assets/proj-cast-bracket.png" width="1264" height="1080" loading="lazy" alt="Render of a dark cast-metal bracket with three circular bores" />
+            <img src="assets/proj-cast-bracket.png" width="1264" height="1080" loading="lazy" alt="Render of a dark cast metal bracket with three circular bores" />
             <figcaption><div class="g-title">Cast Bracket</div><div class="g-meta">SOLIDWORKS VISUALIZE</div></figcaption>
           </figure>
           <figure class="g-item">
@@ -595,8 +566,8 @@
             <figcaption><div class="g-title">Prototype Model Study</div><div class="g-meta">SOLIDWORKS VISUALIZE</div></figcaption>
           </figure>
           <figure class="g-item">
-            <img src="assets/proj-slider-cam.png" width="1280" height="981" loading="lazy" alt="Render of a slider-crank mechanism — a blue piston on a connecting rod driven by green crank discs" />
-            <figcaption><div class="g-title">Slider-Cam Mechanism</div><div class="g-meta">SOLIDWORKS VISUALIZE</div></figcaption>
+            <img src="assets/proj-slider-cam.png" width="1280" height="981" loading="lazy" alt="Render of a slider crank mechanism, a blue piston on a connecting rod driven by green crank discs" />
+            <figcaption><div class="g-title">Slider Cam Mechanism</div><div class="g-meta">SOLIDWORKS VISUALIZE</div></figcaption>
           </figure>
           <figure class="g-item">
             <img src="assets/proj-car-jack.png" width="1280" height="1194" loading="lazy" alt="Render of a turquoise scissor car jack with a horizontal lead screw" />
@@ -621,7 +592,7 @@
               <li><b>Revit 2024</b><span class="lvl">DAILY USE</span></li>
               <li><b>Navisworks</b><span class="lvl">CLASH DETECTION</span></li>
               <li><b>View templates &amp; views</b><span class="lvl">SETUP</span></li>
-              <li><b>Multi-system coordination</b><span class="lvl">PROJECT WORK</span></li>
+              <li><b>Coordination across multiple systems</b><span class="lvl">PROJECT WORK</span></li>
             </ul>
           </div>
           <div class="skill-card">
@@ -656,7 +627,7 @@
           <div class="plain-card">
             <h3>Education</h3>
             <div class="row"><b>Mechatronics Engineering</b><span>RUET (Rajshahi University of Engineering &amp; Technology)</span></div>
-            <div class="row"><b>Schulich School of Engineering</b><span>Further engineering studies in Calgary</span></div>
+            <div class="row"><b>Mechanical and Manufacturing Engineering</b><span>Graduate Student, University of Calgary, Schulich School of Engineering</span></div>
             <div class="row"><b>Based in Calgary, Alberta</b><span>Originally from Sylhet, Bangladesh · English &amp; Bangla</span></div>
           </div>
           <div class="plain-card">
@@ -671,19 +642,19 @@
       <section id="certificates">
         <div class="sec-head"><span class="sec-no">06</span><h2>Certificates &amp; awards</h2></div>
         <div class="sec-rule"></div>
-        <p class="sec-sub">The certificates and award photos from my Google Sites portfolio, at full original resolution — competition results, leadership recognition, and course certificates from the RUET years. Tap any one to read it full-size.</p>
+        <p class="sec-sub">The certificates and award photos from my Google Sites portfolio, at full original resolution: competition results, leadership recognition, and course certificates from the RUET years. Tap any one to read it full size.</p>
         <div class="gallery">
           <figure class="g-item docs">
-            <img src="assets/award-mud-rover-photo.jpg" width="1280" height="1390" loading="lazy" alt="Gulam Rabbani and a teammate holding the 1st Runner-Up prize board for the Mud Rover event at Robotronics 2.0" />
-            <figcaption><div class="g-title">Mud Rover — 1st Runner-Up</div><div class="g-meta">TEAM ALPHA · ROBOTRONICS 2.0, RUET · 2022</div></figcaption>
+            <img src="assets/award-mud-rover-photo.jpg" width="1280" height="1390" loading="lazy" alt="Gulam Rabbani and a teammate holding the 1st Runner Up prize board for the Mud Rover event at Robotronics 2.0" />
+            <figcaption><div class="g-title">Mud Rover, 1st Runner Up</div><div class="g-meta">TEAM ALPHA · ROBOTRONICS 2.0, RUET · 2022</div></figcaption>
           </figure>
           <figure class="g-item docs">
-            <img src="assets/award-mud-rover-cert.jpg" width="1280" height="989" loading="lazy" alt="Certificate naming Gulam Rabbani of Team Alpha as 1st Runner-Up in the Mud Rover event of Robotronics 2.0, 29 June 2022" />
+            <img src="assets/award-mud-rover-cert.jpg" width="1280" height="989" loading="lazy" alt="Certificate naming Gulam Rabbani of Team Alpha as 1st Runner Up in the Mud Rover event of Robotronics 2.0, 29 June 2022" />
             <figcaption><div class="g-title">Mud Rover certificate</div><div class="g-meta">ROBOTRONICS 2.0 · DEPT. OF MECHATRONICS, RUET</div></figcaption>
           </figure>
           <figure class="g-item docs">
             <img src="assets/award-project-showcasing.jpg" width="1280" height="724" loading="lazy" alt="Team members holding the Champion prize board for Project Showcasing at Robotronics 2.0" />
-            <figcaption><div class="g-title">Champion — Project Showcasing</div><div class="g-meta">ROBOTRONICS 2.0, RUET</div></figcaption>
+            <figcaption><div class="g-title">Champion, Project Showcasing</div><div class="g-meta">ROBOTRONICS 2.0, RUET</div></figcaption>
           </figure>
           <figure class="g-item docs">
             <img src="assets/award-acmi-best-volunteer.png" width="1017" height="782" loading="lazy" alt="Best Volunteer Award certificate from ACMI 2021, the International Conference on Automation, Control and Mechatronics for Industry 4.0" />
@@ -698,32 +669,32 @@
             <figcaption><div class="g-title">International Rover Design Challenge</div><div class="g-meta">MARS SOCIETY SOUTH ASIA · 2021</div></figcaption>
           </figure>
           <figure class="g-item docs">
-            <img src="assets/cert-rsr-vice-president.jpg" width="1280" height="944" loading="lazy" alt="Robotic Society of RUET certificate of appreciation for Gulam Rabbani as Vice President, session 2023–2024" />
-            <figcaption><div class="g-title">Vice President — Robotic Society of RUET</div><div class="g-meta">CERTIFICATE OF APPRECIATION · 2023–2024</div></figcaption>
+            <img src="assets/cert-rsr-vice-president.jpg" width="1280" height="944" loading="lazy" alt="Robotic Society of RUET certificate of appreciation for Gulam Rabbani as Vice President, session 2023 to 2024" />
+            <figcaption><div class="g-title">Vice President, Robotic Society of RUET</div><div class="g-meta">CERTIFICATE OF APPRECIATION · 2023 TO 2024</div></figcaption>
           </figure>
           <figure class="g-item docs">
             <img src="assets/cert-sda-general-secretary.jpg" width="1280" height="964" loading="lazy" alt="Certificate of appreciation for Gulam Rabbani as General Secretary of the Sylhet Divisional Association of RUET" />
-            <figcaption><div class="g-title">General Secretary — Sylhet Divisional Association</div><div class="g-meta">CERTIFICATE OF APPRECIATION · RUET</div></figcaption>
+            <figcaption><div class="g-title">General Secretary, Sylhet Divisional Association</div><div class="g-meta">CERTIFICATE OF APPRECIATION · RUET</div></figcaption>
           </figure>
           <figure class="g-item docs">
             <img src="assets/cert-durbar-kandari.png" width="751" height="502" loading="lazy" alt="Durbar Kandari certificate of recognition for Gulam Rabbani's work as a 3D Designer from August 2020 to August 2021" />
-            <figcaption><div class="g-title">3D Designer recognition — Durbar Kandari</div><div class="g-meta">CERTIFICATE OF RECOGNITION · 2021</div></figcaption>
+            <figcaption><div class="g-title">3D Designer recognition, Durbar Kandari</div><div class="g-meta">CERTIFICATE OF RECOGNITION · 2021</div></figcaption>
           </figure>
           <figure class="g-item docs">
             <img src="assets/cert-acmi-volunteer.jpg" width="1280" height="964" loading="lazy" alt="Certificate of appreciation for volunteering at ACMI 2021, organised by the Department of Mechatronics Engineering, RUET" />
-            <figcaption><div class="g-title">Volunteer — ACMI 2021</div><div class="g-meta">CERTIFICATE OF APPRECIATION</div></figcaption>
+            <figcaption><div class="g-title">Volunteer, ACMI 2021</div><div class="g-meta">CERTIFICATE OF APPRECIATION</div></figcaption>
           </figure>
           <figure class="g-item docs">
             <img src="assets/cert-robotronics-volunteer.jpg" width="1280" height="943" loading="lazy" alt="Certificate of appreciation for volunteering at Robotronics 2.0, organised by the Department of Mechatronics Engineering, RUET" />
-            <figcaption><div class="g-title">Volunteer — Robotronics 2.0</div><div class="g-meta">CERTIFICATE OF APPRECIATION</div></figcaption>
+            <figcaption><div class="g-title">Volunteer, Robotronics 2.0</div><div class="g-meta">CERTIFICATE OF APPRECIATION</div></figcaption>
           </figure>
           <figure class="g-item docs">
             <img src="assets/cert-fusion360-prototyping.png" width="1186" height="893" loading="lazy" alt="PreXpert certificate of accomplishment for Design and Prototyping with Autodesk Fusion 360 and Cura, 2020" />
-            <figcaption><div class="g-title">Design &amp; Prototyping — Fusion 360 and Cura</div><div class="g-meta">PREXPERT · 2020</div></figcaption>
+            <figcaption><div class="g-title">Design and Prototyping with Fusion 360 and Cura</div><div class="g-meta">PREXPERT · 2020</div></figcaption>
           </figure>
           <figure class="g-item docs">
             <img src="assets/cert-digital-manufacturing.png" width="1169" height="833" loading="lazy" alt="Autodesk course certificate for Intro to Digital Manufacturing with Autodesk Fusion 360, completed via Coursera in 2020" />
-            <figcaption><div class="g-title">Intro to Digital Manufacturing — Fusion 360</div><div class="g-meta">AUTODESK · COURSERA · 2020</div></figcaption>
+            <figcaption><div class="g-title">Intro to Digital Manufacturing with Fusion 360</div><div class="g-meta">AUTODESK · COURSERA · 2020</div></figcaption>
           </figure>
           <figure class="g-item docs">
             <img src="assets/cert-everyday-leadership.png" width="1095" height="807" loading="lazy" alt="Certificate of achievement for Foundations of Everyday Leadership, 15 Day Development Program, 2020" />
@@ -731,45 +702,17 @@
           </figure>
           <figure class="g-item docs">
             <img src="assets/cert-poster-banner-design.png" width="1210" height="879" loading="lazy" alt="Udemy certificate of completion for Poster and Banner Design for Beginners, April 2020" />
-            <figcaption><div class="g-title">Poster &amp; Banner Design for Beginners</div><div class="g-meta">UDEMY · 2020</div></figcaption>
+            <figcaption><div class="g-title">Poster and Banner Design for Beginners</div><div class="g-meta">UDEMY · 2020</div></figcaption>
           </figure>
         </div>
       </section>
 
-      <!-- ================= PUBLISH ================= -->
-      <section id="publish">
-        <div class="sec-head"><span class="sec-no">07</span><h2>Take this site live — free</h2></div>
-        <div class="sec-rule"></div>
-        <div class="publish">
-          <h3>Publish it on GitHub Pages in about five minutes</h3>
-          <p>This page is one HTML file plus an <code>assets</code> folder of images — the hero, your portrait, and all the gallery photos — no build step, no server, nothing to pay for. GitHub Pages hosts it free at <span class="mono" style="font-size:14px;">your-username.github.io</span>.</p>
-          <ol class="steps">
-            <li><b>Download the files.</b> Use the buttons below to save this page as <code>index.html</code>, plus the hero image <code>blueprint.webp</code> and your portrait <code>headshot.jpg</code>. The gallery photos live in the same <code>assets</code> folder — ask Muse for the full folder if you need those files too.</li>
-            <li><b>Create a repository.</b> Sign up for a free GitHub account if you don’t have one yet, then make a new public repo named <code>your-username.github.io</code>.</li>
-            <li><b>Upload.</b> Add <code>index.html</code> to the repo, and put all the images — hero, portrait, and every gallery photo — inside a folder named <code>assets</code>, keeping their file names exactly as they are.</li>
-            <li><b>Go live.</b> Settings → Pages → deploy from the <code>main</code> branch. Your site is live within a minute or two.</li>
-          </ol>
-          <button class="btn primary" id="dlBtn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
-            Download index.html
-          </button>
-          <a class="btn" href="assets/blueprint.webp" download="blueprint.webp">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
-            Download blueprint.webp
-          </a>
-          <a class="btn" href="assets/headshot.jpg" download="headshot.jpg">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-            Download headshot.jpg
-          </a>
-          <p class="dl-note">The HTML is this exact page. It references every photo under <code>assets/</code> — upload the HTML together with the full <code>assets</code> folder and the site is complete.</p>
-        </div>
-      </section>
 
       <!-- ================= CONTACT ================= -->
       <div class="contact-band">
         <div>
           <h2>Let’s talk mechanical design &amp; VDC.</h2>
-          <p>I’m based in Calgary and currently a VDC Designer co-op at Modern Niagara. The fastest way to reach me is LinkedIn or email.</p>
+          <p>I’m based in Calgary and currently a Graduate Student in Mechanical and Manufacturing Engineering at the University of Calgary. The fastest way to reach me is LinkedIn or email.</p>
           <div class="contact-emails">
             <a href="mailto:gulamrabbani3523@gmail.com">gulamrabbani3523@gmail.com <span class="label">Personal</span></a>
             <a href="mailto:gulam.rabbani@ucalgary.ca">gulam.rabbani@ucalgary.ca <span class="label">UCalgary</span></a>
@@ -785,41 +728,15 @@
       </footer>
     </main>
 
-    <div class="lightbox" id="lightbox" role="dialog" aria-label="Full-size photo viewer">
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Full size photo viewer">
       <img id="lbImg" alt="" />
       <p id="lbCap"></p>
       <span class="lb-hint">Full original resolution · tap anywhere to close</span>
     </div>
 
-    <div class="toast" id="toast" role="status"></div>
 
     <script>
       (function () {
-        var btn = document.getElementById('dlBtn');
-        var toast = document.getElementById('toast');
-        function showToast(msg) {
-          toast.textContent = msg;
-          toast.classList.add('show');
-          setTimeout(function () { toast.classList.remove('show'); }, 3400);
-        }
-        btn.addEventListener('click', function () {
-          try {
-            var html = '<!doctype html>\n' + document.documentElement.outerHTML;
-            var blob = new Blob([html], { type: 'text/html' });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            a.href = url;
-            a.download = 'index.html';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-            showToast('index.html downloaded — upload it to your GitHub repo to go live.');
-          } catch (e) {
-            showToast('Download didn’t work in this browser — ask Muse for the file instead.');
-          }
-        });
-
         /* ---------- gallery lightbox: full original resolution ---------- */
         var lb = document.getElementById('lightbox');
         var lbImg = document.getElementById('lbImg');
