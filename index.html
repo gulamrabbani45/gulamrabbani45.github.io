@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Gulam Rabbani — Mechanical Engineering graduate and VDC Designer (Revit & Navisworks) working in HVAC and plumbing coordination in Calgary, Alberta." />
+    <link rel="icon" href="data:," />
+    <title>Gulam Rabbani — Mechanical Engineering & VDC Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #f4f6f8;
+        --surface: #ffffff;
+        --surface-2: #e9edf1;
+        --ink: #14202e;
+        --ink-2: #43536a;
+        --ink-3: #71809a;
+        --line: #ccd4de;
+        --line-strong: #9fb0c3;
+        --blueprint: #0d2b52;
+        --blueprint-2: #0a2140;
+        --bp-line: #7fb8e8;
+        --accent: #b3541e;        /* drafting-pencil rust, used sparingly */
+        --accent-ink: #9c4718;
+        --accent-soft: #f7e8dd;
+        --steel: #1d4e79;
+        --steel-soft: #e2ecf5;
+        --ok: #1e7a4f;
+        --shadow: 0 18px 40px -18px rgba(13, 43, 82, .28);
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0a1320;
+          --surface: #101d2e;
+          --surface-2: #16263c;
+          --ink: #e8eef5;
+          --ink-2: #aebccf;
+          --ink-3: #7e90a8;
+          --line: #243750;
+          --line-strong: #38506f;
+          --blueprint: #0d2b52;
+          --blueprint-2: #081c38;
+          --bp-line: #7fb8e8;
+          --accent: #e08a52;
+          --accent-ink: #eda26e;
+          --accent-soft: #2c1f14;
+          --steel: #8fc1ec;
+          --steel-soft: #14293f;
+          --ok: #4cc38a;
+          --shadow: 0 18px 40px -18px rgba(0, 0, 0, .6);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Source Serif 4", Georgia, serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .sans { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      a { color: var(--steel); }
+      img { max-width: 100%; display: block; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-in { display: flex; align-items: center; gap: 18px; padding: 12px 0; }
+      .brand { font-family: "Archivo", sans-serif; font-weight: 800; letter-spacing: -.01em; font-size: 17px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+      .brand span { color: var(--accent-ink); }
+      .nav { margin-left: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+      .nav a {
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .04em;
+        color: var(--ink-2); text-decoration: none; padding: 7px 10px; border-radius: 6px;
+      }
+      .nav a:hover { color: var(--ink); background: var(--surface-2); }
+      .nav a.cta { background: var(--blueprint); color: #dcecfb; }
+      .nav a.cta:hover { background: var(--blueprint-2); color: #fff; }
+      @media (max-width: 640px) { .nav a:not(.cta) { display: none; } }
+
+      /* ---------- hero / title block ---------- */
+      .hero { padding: 44px 0 0; }
+      .sheet {
+        background: var(--blueprint);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        color: #e8f1fb;
+      }
+      .sheet-img { position: relative; }
+      .sheet-img img.hero-art { width: 100%; height: clamp(220px, 38vw, 400px); object-fit: cover; }
+      .sheet-img::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(8, 28, 56, .72), rgba(8, 28, 56, 0) 55%);
+      }
+      .sheet-head {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+        padding: 22px 26px;
+        display: flex; gap: 22px; align-items: flex-end;
+      }
+      .portrait {
+        width: 118px; height: 142px; object-fit: cover; object-position: top center;
+        border-radius: 10px; border: 2px solid rgba(127, 184, 232, .8);
+        box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .5); flex: none;
+      }
+      @media (max-width: 560px) {
+        .sheet-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+        .portrait { width: 92px; height: 110px; }
+        .sheet-img img.hero-art { height: 380px; }
+      }
+      .sheet-head .dwg {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .14em;
+        color: var(--bp-line); text-transform: uppercase; margin: 0 0 8px;
+      }
+      .sheet-head h1 {
+        margin: 0; font-size: clamp(34px, 6vw, 56px); font-weight: 800;
+        letter-spacing: -.02em; line-height: 1.04; color: #fff;
+      }
+      .sheet-head .role {
+        margin: 10px 0 0; font-size: clamp(16px, 2.4vw, 21px); color: #c9def5;
+        font-family: "Archivo", sans-serif; font-weight: 500; max-width: 640px; line-height: 1.4;
+      }
+      .titleblock {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        border-top: 1px solid rgba(127, 184, 232, .45);
+        background: var(--blueprint-2);
+      }
+      .titleblock div { padding: 12px 16px; border-right: 1px solid rgba(127, 184, 232, .3); }
+      .titleblock div:last-child { border-right: 0; }
+      .titleblock dt {
+        font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em;
+        text-transform: uppercase; color: var(--bp-line); margin: 0 0 3px;
+      }
+      .titleblock dd { margin: 0; font-family: "Archivo", sans-serif; font-weight: 600; font-size: 14.5px; color: #eef5fd; line-height: 1.35; }
+      @media (max-width: 700px) { .titleblock { grid-template-columns: 1fr 1fr; } .titleblock div:nth-child(2) { border-right: 0; } .titleblock div { border-bottom: 1px solid rgba(127,184,232,.3); } }
+
+      .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; padding: 22px 2px 0; }
+      .btn {
+        font-family: "Archivo", sans-serif; font-weight: 700; font-size: 15px;
+        text-decoration: none; padding: 12px 20px; border-radius: 8px;
+        border: 1px solid var(--line-strong); color: var(--ink); background: var(--surface);
+        display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      }
+      .btn:hover { border-color: var(--ink-3); }
+      .btn.primary { background: var(--blueprint); border-color: var(--blueprint); color: #eaf3fd; }
+      .btn.primary:hover { background: var(--blueprint-2); }
+      .btn svg { width: 16px; height: 16px; flex: none; }
+
+      .lede { max-width: 760px; font-size: 19px; color: var(--ink-2); margin: 26px 2px 0; }
+      .lede strong { color: var(--ink); }
+
+      /* ---------- sections ---------- */
+      section { padding: 56px 0 6px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+      .sec-no {
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600;
+        color: var(--accent-ink); letter-spacing: .1em; white-space: nowrap;
+      }
+      .sec-head h2 { margin: 0; font-size: clamp(25px, 3.6vw, 33px); font-weight: 800; letter-spacing: -.015em; }
+      .sec-rule { height: 1px; background: var(--line); margin: 14px 0 26px; position: relative; }
+      .sec-rule::before { content: ""; position: absolute; left: 0; top: -1px; width: 64px; height: 3px; background: var(--accent); }
+      .sec-sub { color: var(--ink-2); max-width: 720px; margin: 0 0 24px; }
+
+      /* ---------- project cards ---------- */
+      .proj {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 26px; margin-bottom: 18px;
+      }
+      .proj.featured { border-color: var(--line-strong); box-shadow: var(--shadow); padding: 30px; }
+      .proj-top { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+      .proj h3 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+      .proj.featured h3 { font-size: clamp(24px, 3.4vw, 30px); }
+      .proj .where { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-3); letter-spacing: .05em; margin-top: 4px; }
+      .tag {
+        margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600;
+        letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px;
+        background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap;
+      }
+      .tag.steel { background: var(--steel-soft); color: var(--steel); }
+      .pwo { display: grid; grid-template-columns: 130px 1fr; gap: 6px 18px; margin-top: 18px; }
+      .pwo dt { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); padding-top: 4px; }
+      .pwo dd { margin: 0; color: var(--ink-2); }
+      .pwo dd strong { color: var(--ink); }
+      @media (max-width: 560px) { .pwo { grid-template-columns: 1fr; gap: 2px; } .pwo dd { margin-bottom: 10px; } }
+      .work-list { margin: 6px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+      .work-list li { position: relative; padding-left: 20px; color: var(--ink-2); font-size: 16px; }
+      .work-list li::before {
+        content: ""; position: absolute; left: 0; top: 9px; width: 9px; height: 9px;
+        border: 2px solid var(--steel); border-radius: 2px; transform: rotate(45deg);
+      }
+      .work-list li strong { color: var(--ink); font-family: "Archivo", sans-serif; font-size: 15px; }
+      @media (max-width: 640px) { .work-list { grid-template-columns: 1fr; } }
+      .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+      .chip {
+        font-family: "IBM Plex Mono", monospace; font-size: 12px; padding: 5px 11px;
+        border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink-2); background: var(--paper);
+      }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+      .grid-2 .proj { margin-bottom: 0; height: 100%; }
+      .proj-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+      .proj-photos.three { grid-template-columns: repeat(3, 1fr); }
+      .proj-photos .g-item img { aspect-ratio: 16 / 10; }
+      @media (max-width: 860px) { .proj-photos.three { grid-template-columns: 1fr 1fr; } .proj-photos.three .g-item:last-child { grid-column: 1 / -1; } .proj-photos.three .g-item:last-child img { aspect-ratio: 21 / 9; } }
+      @media (max-width: 640px) { .proj-photos, .proj-photos.three { grid-template-columns: 1fr; } .proj-photos.three .g-item:last-child { grid-column: auto; } .proj-photos.three .g-item:last-child img { aspect-ratio: 16 / 10; } }
+
+      /* ---------- photo galleries ---------- */
+      .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+      @media (max-width: 560px) { .gallery { grid-template-columns: 1fr 1fr; gap: 10px; } }
+      .g-item {
+        margin: 0; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+      }
+      .g-item img {
+        width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; cursor: zoom-in;
+        background: var(--surface-2);
+      }
+      .g-item.docs img { object-fit: contain; background: #fff; padding: 6px; }
+      .g-item figcaption { padding: 10px 13px 12px; }
+      .g-item .g-title { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 14.5px; line-height: 1.3; color: var(--ink); }
+      .g-item .g-meta { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .04em; color: var(--ink-3); margin-top: 3px; line-height: 1.45; }
+      .lightbox {
+        position: fixed; inset: 0; z-index: 80; display: none;
+        background: rgba(5, 12, 22, .93); padding: 22px; cursor: zoom-out;
+        align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+      }
+      .lightbox.open { display: flex; }
+      .lightbox img { max-width: 100%; max-height: calc(100vh - 110px); width: auto; height: auto; border-radius: 8px; box-shadow: 0 24px 60px -12px rgba(0,0,0,.7); }
+      .lightbox p { margin: 0; color: #dcecfb; font-family: "Archivo", sans-serif; font-size: 14.5px; font-weight: 600; text-align: center; }
+      .lightbox .lb-hint { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em; color: #8fb4d9; text-transform: uppercase; }
+
+      /* ---------- experience ---------- */
+      .xp { border-left: 2px solid var(--line-strong); margin-left: 6px; }
+      .xp-item { position: relative; padding: 0 0 30px 28px; }
+      .xp-item::before {
+        content: ""; position: absolute; left: -8px; top: 7px; width: 14px; height: 14px;
+        background: var(--paper); border: 3px solid var(--steel); border-radius: 50%;
+      }
+      .xp-item.current::before { border-color: var(--accent); background: var(--accent-soft); }
+      .xp-item h3 { margin: 0; font-size: 19px; font-weight: 800; }
+      .xp-org { font-family: "Archivo", sans-serif; font-weight: 600; color: var(--steel); font-size: 15.5px; margin-top: 2px; }
+      .xp-when { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink-3); letter-spacing: .05em; margin-top: 2px; }
+      .xp-item p { color: var(--ink-2); margin: 8px 0 0; max-width: 780px; }
+      .xp-item p strong { color: var(--ink); }
+
+      /* ---------- skills ---------- */
+      .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      @media (max-width: 820px) { .skills { grid-template-columns: 1fr; } }
+      .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+      .skill-card h3 { margin: 0 0 4px; font-size: 16.5px; font-weight: 800; }
+      .skill-card .mono { font-size: 11.5px; color: var(--accent-ink); letter-spacing: .1em; text-transform: uppercase; }
+      .skill-card ul { margin: 14px 0 0; padding: 0; list-style: none; }
+      .skill-card li { padding: 7px 0; border-top: 1px dashed var(--line); color: var(--ink-2); font-size: 15.5px; display: flex; justify-content: space-between; gap: 10px; }
+      .skill-card li:first-child { border-top: 0; }
+      .skill-card li b { font-family: "Archivo", sans-serif; color: var(--ink); font-weight: 600; white-space: nowrap; }
+      .lvl { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-3); white-space: nowrap; padding-top: 3px; }
+
+      /* ---------- education / leadership ---------- */
+      .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 760px) { .cards-2 { grid-template-columns: 1fr; } }
+      .plain-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+      .plain-card h3 { margin: 0 0 12px; font-size: 17px; font-weight: 800; }
+      .plain-card .row { padding: 11px 0; border-top: 1px dashed var(--line); }
+      .plain-card .row:first-of-type { border-top: 0; padding-top: 2px; }
+      .plain-card .row b { font-family: "Archivo", sans-serif; display: block; font-size: 15.5px; }
+      .plain-card .row span { color: var(--ink-2); font-size: 15px; }
+
+      /* ---------- publish box ---------- */
+      .publish {
+        background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius);
+        padding: 28px; box-shadow: var(--shadow);
+      }
+      .publish h3 { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
+      .publish p { color: var(--ink-2); margin: 0 0 18px; max-width: 720px; }
+      .steps { counter-reset: step; margin: 0 0 22px; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; }
+      @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } }
+      .steps li { position: relative; padding-left: 42px; color: var(--ink-2); font-size: 15.5px; }
+      .steps li::before {
+        counter-increment: step; content: counter(step);
+        position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 50%;
+        background: var(--blueprint); color: #dcecfb; font-family: "IBM Plex Mono", monospace;
+        font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center;
+      }
+      .steps li b { color: var(--ink); font-family: "Archivo", sans-serif; }
+      .steps code { font-family: "IBM Plex Mono", monospace; font-size: 13px; background: var(--surface-2); padding: 1px 6px; border-radius: 4px; color: var(--ink); }
+      .dl-note { font-size: 14px; color: var(--ink-3); margin-top: 12px; }
+      .dl-note code { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; }
+
+      /* ---------- contact / footer ---------- */
+      .contact-band {
+        margin-top: 56px; background: var(--blueprint); color: #e8f1fb; border-radius: 14px;
+        padding: 34px 30px; display: flex; gap: 26px; align-items: center; flex-wrap: wrap;
+      }
+      .contact-band h2 { margin: 0 0 6px; font-size: 26px; font-weight: 800; color: #fff; }
+      .contact-band p { margin: 0; color: #c9def5; max-width: 520px; font-size: 16.5px; }
+      .contact-band .btn { margin-left: auto; background: #fff; border-color: #fff; color: var(--blueprint); }
+      .contact-band .btn.ghost { background: transparent; color: #eaf3fd; border-color: rgba(220, 236, 251, .5); }
+      .contact-emails { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+      .contact-emails a { color: #eaf3fd; text-decoration: none; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; letter-spacing: .01em; display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; word-break: break-all; }
+      .contact-emails a:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .contact-emails .label { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--bp-line); border: 1px solid rgba(127,184,232,.45); padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+      @media (max-width: 700px) { .contact-band .btn { margin-left: 0; } }
+      footer { padding: 30px 0 44px; color: var(--ink-3); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+      footer .mono { font-size: 12px; letter-spacing: .05em; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 80px);
+        background: var(--ink); color: var(--paper); font-family: "Archivo", sans-serif; font-size: 14px; font-weight: 600;
+        padding: 11px 18px; border-radius: 8px; opacity: 0; transition: all .3s ease; z-index: 60; pointer-events: none;
+        max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#top">Gulam Rabbani<span>.</span></a>
+        <nav class="nav">
+          <a href="#experience">Experience</a>
+          <a href="#work">Work</a>
+          <a href="#archive">Design archive</a>
+          <a href="#skills">Skills</a>
+          <a href="#background">Background</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#publish">Publish free</a>
+          <a class="cta" href="https://www.linkedin.com/in/gulam-rabbani-174a261aa?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="wrap" id="top">
+      <!-- ================= HERO ================= -->
+      <div class="hero">
+        <div class="sheet">
+          <div class="sheet-img">
+            <img class="hero-art" src="assets/blueprint.webp" alt="Blueprint-style drawing of ceiling HVAC ductwork on threaded-rod hangers, with a plenum box and grille — the systems Gulam models and coordinates in Revit" />
+            <div class="sheet-head">
+              <img class="portrait" src="assets/headshot.jpg" alt="Professional headshot of Gulam Rabbani in a blazer against a neon background with blue and pink lights and studio lighting" />
+              <div>
+                <p class="dwg">Dwg. GR-2026 · Portfolio · Rev. A</p>
+                <h1>Gulam Rabbani</h1>
+                <p class="role">Mechanical engineering graduate designing and coordinating building systems in Revit &amp; Navisworks — HVAC and plumbing that actually fit on site.</p>
+              </div>
+            </div>
+          </div>
+          <dl class="titleblock">
+            <div><dt>Current role</dt><dd>VDC Designer, Co-op</dd></div>
+            <div><dt>Employer</dt><dd>Modern Niagara Construction Service</dd></div>
+            <div><dt>Discipline</dt><dd>Mechanical — HVAC &amp; Plumbing</dd></div>
+            <div><dt>Based in</dt><dd>Calgary, Alberta</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#work">See the project work</a>
+          <a class="btn" href="https://www.linkedin.com/in/gulam-rabbani-174a261aa?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+            LinkedIn profile
+          </a>
+          <a class="btn" href="mailto:gulamrabbani3523@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            gulamrabbani3523@gmail.com
+          </a>
+        </div>
+
+        <p class="lede">I’m a mechatronics engineering graduate from RUET, now working as a <strong>VDC Designer co-op at Modern Niagara</strong> in Calgary. My day-to-day is mechanical BIM: placing hangers and sleeves, sizing and connecting ductwork, annotating drawings, and finding clashes in Navisworks before they become change orders on site.</p>
+      </div>
+
+      <!-- ================= EXPERIENCE ================= -->
+      <section id="experience">
+        <div class="sec-head"><span class="sec-no">01</span><h2>Experience</h2></div>
+        <div class="sec-rule"></div>
+        <div class="xp">
+          <div class="xp-item current">
+            <h3>VDC Designer — Co-op</h3>
+            <div class="xp-org">Modern Niagara Construction Service · Calgary</div>
+            <div class="xp-when">CURRENT ROLE</div>
+            <p>Mechanical BIM modelling and coordination on live construction projects, including the <strong>QEII Halifax Infirmary Expansion</strong>, the Mount View Health Complex, Smith School, and Bethany in Calgary. Daily work in <strong>Revit 2024</strong> — hangers, sleeves, duct and pipe modelling, annotation and dimensioning, view templates — and <strong>Navisworks</strong> for clash detection and multi-system coordination.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WORK ================= -->
+      <section id="work">
+        <div class="sec-head"><span class="sec-no">02</span><h2>Project work</h2></div>
+        <div class="sec-rule"></div>
+
+        <article class="proj featured">
+          <div class="proj-top">
+            <div>
+              <h3>QEII Halifax Infirmary Expansion</h3>
+              <div class="where">HEALTHCARE EXPANSION · HALIFAX, NS · MODERN NIAGARA</div>
+            </div>
+            <span class="tag">Featured project</span>
+          </div>
+          <dl class="pwo">
+            <dt>Problem</dt>
+            <dd>A major hospital expansion where every mechanical system — duct, pipe, and the trades around them — has to be modelled, supported, and coordinated clash-free before it reaches the site.</dd>
+            <dt>Outcome</dt>
+            <dd>Coordinated mechanical models handed over with clashes against other systems found in Navisworks and resolved — <strong>geometry and data both checked</strong>, not just how it looks in 3D.</dd>
+          </dl>
+          <p class="sans" style="font-weight:700; font-size:15px; margin:20px 0 4px;">What I designed &amp; coordinated</p>
+          <ul class="work-list">
+            <li><strong>Grille resizing</strong> — changed grille sizes to match the drawings</li>
+            <li><strong>Plenum boxes &amp; main-duct connections</strong> — placed plenum boxes and connected them to the main duct</li>
+            <li><strong>Fire dampers</strong> — placed fire dampers in the duct runs</li>
+            <li><strong>Fire damper rerouting</strong> — rerouted fire dampers where the coordination required it</li>
+            <li><strong>Clearance boxes</strong> — placed clearance boxes so maintenance access around the systems is protected</li>
+            <li><strong>Clash checking</strong> — checked the model for possible clashes before they reached the field</li>
+            <li><strong>Hangers</strong> — placed hangers and supports across the mechanical systems</li>
+            <li><strong>Clash detection &amp; coordination in Navisworks</strong> — ran clash detection against other systems and coordinated the resolutions</li>
+            <li><strong>Annotation &amp; dimensioning</strong> — duct and pipe documentation for the drawing set</li>
+            <li><strong>View templates</strong> — created views and view templates in Revit 2024</li>
+          </ul>
+          <div class="proj-photos three">
+            <figure class="g-item">
+              <img src="assets/qeii-coordination-1.jpg" width="1610" height="1025" loading="lazy" alt="3D section-box view of the QEII coordinated mechanical model — large blue main duct runs routing through the building section with pipes and other systems around them" />
+              <figcaption><div class="g-title">Coordinated mechanical model</div><div class="g-meta">MAIN DUCT ROUTING THROUGH THE BUILDING SECTION · TAP TO VIEW FULL-SIZE</div></figcaption>
+            </figure>
+            <figure class="g-item">
+              <img src="assets/qeii-coordination-2.jpg" width="1310" height="992" loading="lazy" alt="3D view inside a QEII room showing overhead ductwork on hangers and supports, a structural column, and duct connections dropping to floor level" />
+              <figcaption><div class="g-title">Ductwork, hangers and connections</div><div class="g-meta">COORDINATED AROUND STRUCTURE · TAP TO VIEW FULL-SIZE</div></figcaption>
+            </figure>
+            <figure class="g-item">
+              <img src="assets/qeii-coordination-3.jpg" width="1193" height="987" loading="lazy" alt="3D view of QEII duct runs on hanger rods and supports, with translucent clearance boxes around the systems protecting maintenance access" />
+              <figcaption><div class="g-title">Clearance boxes for maintenance access</div><div class="g-meta">CLEARANCE VOLUMES AROUND THE DUCTWORK · TAP TO VIEW FULL-SIZE</div></figcaption>
+            </figure>
+          </div>
+          <div class="tools">
+            <span class="chip">Revit 2024</span><span class="chip">Navisworks</span><span class="chip">HVAC ductwork</span><span class="chip">Hangers &amp; supports</span><span class="chip">Fire dampers</span><span class="chip">Maintenance clearance</span><span class="chip">Clash coordination</span>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-top">
+            <div>
+              <h3>Bethany Care, Calgary</h3>
+              <div class="where">SENIORS HOUSING / CARE FACILITY · CALGARY, AB · MODERN NIAGARA</div>
+            </div>
+            <span class="tag steel">VDC Designer project</span>
+          </div>
+          <dl class="pwo">
+            <dt>Problem</dt>
+            <dd>Wall penetrations have to land in exactly the right place — a sleeve in the wrong spot means coring, patching, and lost clearance for everything passing through it, and duct and pipe routing has to be checked against the systems around it before it reaches the site.</dd>
+            <dt>My work</dt>
+            <dd>I helped <strong>place the wall sleeving</strong>, <strong>checked clash detection</strong>, and worked on <strong>coordination</strong> of the mechanical model.</dd>
+          </dl>
+          <p class="sans" style="font-weight:700; font-size:15px; margin:20px 0 4px;">What I designed &amp; coordinated</p>
+          <ul class="work-list">
+            <li><strong>Wall sleeving</strong> — placed sleeves where mechanical systems pass through walls, positioned so clearances hold</li>
+            <li><strong>Clash detection</strong> — checked the mechanical model for clashes in Navisworks</li>
+            <li><strong>Coordination</strong> — coordinated duct and pipe routing with the surrounding systems</li>
+          </ul>
+          <div class="proj-photos">
+            <figure class="g-item">
+              <img src="assets/bethany-care-coordination-1.jpg" width="1010" height="930" loading="lazy" alt="3D coordination view of the Bethany Care mechanical model — colour-coded ductwork, piping and hangers routed through the ceiling space" />
+              <figcaption><div class="g-title">Coordinated mechanical model</div><div class="g-meta">DUCT, PIPE AND HANGERS IN THE CEILING SPACE · TAP TO VIEW FULL-SIZE</div></figcaption>
+            </figure>
+            <figure class="g-item">
+              <img src="assets/bethany-care-coordination-2.jpg" width="1318" height="911" loading="lazy" alt="Wider 3D coordination view of the Bethany Care ceiling space, showing clash-checked duct and pipe routing running the length of the floor" />
+              <figcaption><div class="g-title">Clash-checked routing above the ceiling</div><div class="g-meta">COORDINATION VIEW · TAP TO VIEW FULL-SIZE</div></figcaption>
+            </figure>
+          </div>
+          <div class="tools">
+            <span class="chip">Revit</span><span class="chip">Navisworks</span><span class="chip">Wall sleeving</span><span class="chip">Clash detection</span><span class="chip">Coordination</span>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-top">
+            <div>
+              <h3>Mount View Health Complex</h3>
+              <div class="where">HEALTHCARE · MODERN NIAGARA</div>
+            </div>
+            <span class="tag steel">Coordination</span>
+          </div>
+          <dl class="pwo">
+            <dt>Problem</dt>
+            <dd>Duct runs crossing in the same ceiling space clash with each other — left unresolved, they become rework on site.</dd>
+            <dt>My work</dt>
+            <dd>I was tasked with <strong>solving clashes between the ducts</strong>; I worked through the clashes and resolved them <strong>with my supervisor’s advice</strong>.</dd>
+          </dl>
+          <p class="sans" style="font-weight:700; font-size:15px; margin:20px 0 4px;">What I designed &amp; coordinated</p>
+          <ul class="work-list">
+            <li><strong>Duct clash resolution</strong> — identified where duct runs clashed with each other and reworked the routing</li>
+            <li><strong>Supervisor-guided coordination</strong> — resolved the clashes following my supervisor’s advice and checked the new routes against the surrounding systems</li>
+          </ul>
+          <div class="proj-photos three">
+            <figure class="g-item">
+              <img src="assets/mount-view-coordination-1.jpg" width="1699" height="1067" loading="lazy" alt="Close 3D view of colour-coded duct runs at Mount View Health Complex crossing and weaving around each other in the ceiling space" />
+              <figcaption><div class="g-title">Duct runs crossing in the ceiling space — clashes to resolve</div><div class="g-meta">DUCT-TO-DUCT CLASHES · TAP TO VIEW FULL-SIZE</div></figcaption>
+            </figure>
+            <figure class="g-item">
+              <img src="assets/mount-view-coordination-2.jpg" width="1861" height="1035" loading="lazy" alt="Wider 3D view of the coordinated duct network at Mount View Health Complex, with colour-coded duct systems routed around each other" />
+              <figcaption><div class="g-title">Coordinated duct network after clash resolution</div><div class="g-meta">COORDINATED ROUTING · TAP TO VIEW FULL-SIZE</div></figcaption>
+            </figure>
+            <figure class="g-item">
+              <img src="assets/mount-view-coordination-3.jpg" width="1357" height="777" loading="lazy" alt="3D view of Mount View Health Complex ductwork routed through the steel roof trusses, coordinated around the structure" />
+              <figcaption><div class="g-title">Ductwork coordinated through the roof structure</div><div class="g-meta">ROUTING THROUGH THE STEEL TRUSSES · TAP TO VIEW FULL-SIZE</div></figcaption>
+            </figure>
+          </div>
+          <div class="tools">
+            <span class="chip">Revit</span><span class="chip">Navisworks</span><span class="chip">Duct coordination</span><span class="chip">Clash resolution</span>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj-top">
+            <div>
+              <h3>Smith School</h3>
+              <div class="where">EDUCATION · MODERN NIAGARA</div>
+            </div>
+            <span class="tag steel">Coordination</span>
+          </div>
+          <dl class="pwo">
+            <dt>Problem</dt>
+            <dd>Mechanical systems in a school build need supports placed correctly and drawings annotated clearly enough for the field to build from.</dd>
+            <dt>My work</dt>
+            <dd><strong>Annotation and hanger placement</strong>, plus coordination of the mechanical model with the other systems around it.</dd>
+          </dl>
+          <div class="tools"><span class="chip">Revit</span><span class="chip">Hangers</span><span class="chip">Annotation</span><span class="chip">Coordination</span></div>
+        </article>
+      </section>
+
+      <!-- ================= DESIGN ARCHIVE ================= -->
+      <section id="archive">
+        <div class="sec-head"><span class="sec-no">03</span><h2>Design archive — SolidWorks projects</h2></div>
+        <div class="sec-rule"></div>
+        <p class="sec-sub">Every project photo from my earlier Google Sites portfolio, brought over at the full resolution Google has for them — the SolidWorks modelling and rendering work from my RUET years, before the move into Revit and VDC. Most are HD at 1280 px wide; two early renders (wheel loader and horse cart) were only ever saved smaller on the old site, so they’re shown at their original size rather than upscaled. Tap any photo to view it full-size.</p>
+        <div class="gallery">
+          <figure class="g-item">
+            <img src="assets/proj-ogrodoot-rover.jpg" width="1280" height="888" loading="lazy" alt="Render of the Ogrodoot Rover v1.0 — a six-wheeled Mars-style rover with a robotic arm, designed for the International Rover Design Challenge 2021" />
+            <figcaption><div class="g-title">Ogrodoot Rover v1.0</div><div class="g-meta">TEAM OGRODOOT · INTERNATIONAL ROVER DESIGN CHALLENGE 2021</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-wheel-loader.jpg" width="1171" height="824" loading="lazy" alt="SolidWorks render of a yellow wheel loader with a front bucket and large treaded tyres" />
+            <figcaption><div class="g-title">Wheel Loader</div><div class="g-meta">SOLIDWORKS ’19 · PHOTOVIEW 360 · 2020 · ORIGINAL 1171 × 824</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-helicopter.jpg" width="1280" height="719" loading="lazy" alt="SolidWorks render of a teal and grey toy helicopter with coaxial rotors" />
+            <figcaption><div class="g-title">Helicopter Toy</div><div class="g-meta">SOLIDWORKS ’19 · PHOTOVIEW 360 · 2023</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-quadcopter.jpg" width="1280" height="719" loading="lazy" alt="SolidWorks render of a quadcopter drone with four green propellers and a gold lattice frame" />
+            <figcaption><div class="g-title">Quadcopter</div><div class="g-meta">SOLIDWORKS ’19 · PHOTOVIEW 360 · 2022</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-bicycle.jpg" width="1280" height="719" loading="lazy" alt="SolidWorks render of a blue bicycle in side profile with chain drive and spoked wheels" />
+            <figcaption><div class="g-title">Bicycle</div><div class="g-meta">SOLIDWORKS ’19 · PHOTOVIEW 360 · 2022</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-disinfecting-box.jpg" width="1280" height="709" loading="lazy" alt="Render of a blue transparent acrylic disinfecting box with its lid open, showing UV light tubes inside" />
+            <figcaption><div class="g-title">UV Disinfecting Box</div><div class="g-meta">ACRYLIC · UV LIGHT · SOLIDWORKS VISUALIZE · 2022</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-jeep.jpg" width="1142" height="1080" loading="lazy" alt="SolidWorks render of a red open-top jeep with a star on the bonnet" />
+            <figcaption><div class="g-title">Jeep</div><div class="g-meta">SOLIDWORKS ’19 · PHOTOVIEW 360</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-horse-cart.jpg" width="523" height="600" loading="lazy" alt="SolidWorks render of a horse-drawn cart with a canopy roof and large spoked wheels" />
+            <figcaption><div class="g-title">Horse Cart</div><div class="g-meta">SOLIDWORKS ’19 · PHOTOVIEW 360 · ORIGINAL 523 × 600 — THE ONLY SIZE ON THE OLD SITE</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-bench-vice.jpg" width="1280" height="936" loading="lazy" alt="Render of a green bench vice with a threaded screw and T-handle" />
+            <figcaption><div class="g-title">Bench Vice</div><div class="g-meta">SOLIDWORKS VISUALIZE · 2024</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-cooling-fan.jpg" width="1280" height="894" loading="lazy" alt="Render of a square cooling fan with blue blades inside a polished copper-coloured frame" />
+            <figcaption><div class="g-title">Cooling Fan</div><div class="g-meta">SOLIDWORKS VISUALIZE · 2023</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-cast-part.jpg" width="1280" height="834" loading="lazy" alt="Render of a pink cast-iron machine part with a cylindrical boss and cross-shaped top" />
+            <figcaption><div class="g-title">Cast Part Study</div><div class="g-meta">CAST IRON · SOLIDWORKS VISUALIZE · 2023</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-cast-bracket.png" width="1264" height="1080" loading="lazy" alt="Render of a dark cast-metal bracket with three circular bores" />
+            <figcaption><div class="g-title">Cast Bracket</div><div class="g-meta">SOLIDWORKS VISUALIZE</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-sniper-prototype.jpg" width="1280" height="893" loading="lazy" alt="Render of a prototype model study with a telescopic sight, modelled in SolidWorks" />
+            <figcaption><div class="g-title">Prototype Model Study</div><div class="g-meta">SOLIDWORKS VISUALIZE</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-slider-cam.png" width="1280" height="981" loading="lazy" alt="Render of a slider-crank mechanism — a blue piston on a connecting rod driven by green crank discs" />
+            <figcaption><div class="g-title">Slider-Cam Mechanism</div><div class="g-meta">SOLIDWORKS VISUALIZE</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-car-jack.png" width="1280" height="1194" loading="lazy" alt="Render of a turquoise scissor car jack with a horizontal lead screw" />
+            <figcaption><div class="g-title">Car Jack</div><div class="g-meta">SOLIDWORKS VISUALIZE · 2021</div></figcaption>
+          </figure>
+          <figure class="g-item">
+            <img src="assets/proj-knurling-holder.png" width="1280" height="970" loading="lazy" alt="Render of a black knurling tool holder with three knurled rollers" />
+            <figcaption><div class="g-title">Knurling Tool Holder</div><div class="g-meta">SOLIDWORKS VISUALIZE</div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS ================= -->
+      <section id="skills">
+        <div class="sec-head"><span class="sec-no">04</span><h2>Skills</h2></div>
+        <div class="sec-rule"></div>
+        <div class="skills">
+          <div class="skill-card">
+            <span class="mono">BIM / VDC tools</span>
+            <h3>Modelling &amp; coordination</h3>
+            <ul>
+              <li><b>Revit 2024</b><span class="lvl">DAILY USE</span></li>
+              <li><b>Navisworks</b><span class="lvl">CLASH DETECTION</span></li>
+              <li><b>View templates &amp; views</b><span class="lvl">SETUP</span></li>
+              <li><b>Multi-system coordination</b><span class="lvl">PROJECT WORK</span></li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <span class="mono">Mechanical systems</span>
+            <h3>HVAC &amp; plumbing</h3>
+            <ul>
+              <li><b>Hangers &amp; supports</b><span class="lvl">ALL SYSTEMS</span></li>
+              <li><b>Ductwork &amp; plenum boxes</b><span class="lvl">MODELLING</span></li>
+              <li><b>Grilles</b><span class="lvl">SIZING TO DRAWINGS</span></li>
+              <li><b>Floor sleeves</b><span class="lvl">PLACEMENT</span></li>
+              <li><b>Pipe runs</b><span class="lvl">MODELLING</span></li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <span class="mono">Documentation</span>
+            <h3>Drawings people build from</h3>
+            <ul>
+              <li><b>Annotation</b><span class="lvl">DUCT &amp; PIPE</span></li>
+              <li><b>Dimensioning</b><span class="lvl">DRAWING SETS</span></li>
+              <li><b>Drawing review</b><span class="lvl">SIZES VS. MODEL</span></li>
+              <li><b>Clearance checks</b><span class="lvl">COORDINATION</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BACKGROUND ================= -->
+      <section id="background">
+        <div class="sec-head"><span class="sec-no">05</span><h2>Education &amp; leadership</h2></div>
+        <div class="sec-rule"></div>
+        <div class="cards-2">
+          <div class="plain-card">
+            <h3>Education</h3>
+            <div class="row"><b>Mechatronics Engineering</b><span>RUET (Rajshahi University of Engineering &amp; Technology)</span></div>
+            <div class="row"><b>Schulich School of Engineering</b><span>Further engineering studies in Calgary</span></div>
+            <div class="row"><b>Based in Calgary, Alberta</b><span>Originally from Sylhet, Bangladesh · English &amp; Bangla</span></div>
+          </div>
+          <div class="plain-card">
+            <h3>Leadership</h3>
+            <div class="row"><b>Vice President</b><span>Robotic Society of RUET</span></div>
+            <div class="row"><b>General Secretary</b><span>Sylhet Divisional Association of RUET</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CERTIFICATES ================= -->
+      <section id="certificates">
+        <div class="sec-head"><span class="sec-no">06</span><h2>Certificates &amp; awards</h2></div>
+        <div class="sec-rule"></div>
+        <p class="sec-sub">The certificates and award photos from my Google Sites portfolio, at full original resolution — competition results, leadership recognition, and course certificates from the RUET years. Tap any one to read it full-size.</p>
+        <div class="gallery">
+          <figure class="g-item docs">
+            <img src="assets/award-mud-rover-photo.jpg" width="1280" height="1390" loading="lazy" alt="Gulam Rabbani and a teammate holding the 1st Runner-Up prize board for the Mud Rover event at Robotronics 2.0" />
+            <figcaption><div class="g-title">Mud Rover — 1st Runner-Up</div><div class="g-meta">TEAM ALPHA · ROBOTRONICS 2.0, RUET · 2022</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/award-mud-rover-cert.jpg" width="1280" height="989" loading="lazy" alt="Certificate naming Gulam Rabbani of Team Alpha as 1st Runner-Up in the Mud Rover event of Robotronics 2.0, 29 June 2022" />
+            <figcaption><div class="g-title">Mud Rover certificate</div><div class="g-meta">ROBOTRONICS 2.0 · DEPT. OF MECHATRONICS, RUET</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/award-project-showcasing.jpg" width="1280" height="724" loading="lazy" alt="Team members holding the Champion prize board for Project Showcasing at Robotronics 2.0" />
+            <figcaption><div class="g-title">Champion — Project Showcasing</div><div class="g-meta">ROBOTRONICS 2.0, RUET</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/award-acmi-best-volunteer.png" width="1017" height="782" loading="lazy" alt="Best Volunteer Award certificate from ACMI 2021, the International Conference on Automation, Control and Mechatronics for Industry 4.0" />
+            <figcaption><div class="g-title">Best Volunteer Award</div><div class="g-meta">ACMI 2021 · IEEE BANGLADESH SECTION</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/award-acmi-presentation.jpg" width="1080" height="458" loading="lazy" alt="Gulam Rabbani receiving his framed Best Volunteer Award certificate at ACMI 2021" />
+            <figcaption><div class="g-title">Receiving the Best Volunteer Award</div><div class="g-meta">ACMI 2021 · RUET</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/cert-irdc-rover.png" width="710" height="492" loading="lazy" alt="Certificate of participation for Gulam Rabbani of Team Ogrodoot in the International Rover Design Challenge, Mars Society South Asia, 2021" />
+            <figcaption><div class="g-title">International Rover Design Challenge</div><div class="g-meta">MARS SOCIETY SOUTH ASIA · 2021</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/cert-rsr-vice-president.jpg" width="1280" height="944" loading="lazy" alt="Robotic Society of RUET certificate of appreciation for Gulam Rabbani as Vice President, session 2023–2024" />
+            <figcaption><div class="g-title">Vice President — Robotic Society of RUET</div><div class="g-meta">CERTIFICATE OF APPRECIATION · 2023–2024</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/cert-sda-general-secretary.jpg" width="1280" height="964" loading="lazy" alt="Certificate of appreciation for Gulam Rabbani as General Secretary of the Sylhet Divisional Association of RUET" />
+            <figcaption><div class="g-title">General Secretary — Sylhet Divisional Association</div><div class="g-meta">CERTIFICATE OF APPRECIATION · RUET</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/cert-durbar-kandari.png" width="751" height="502" loading="lazy" alt="Durbar Kandari certificate of recognition for Gulam Rabbani's work as a 3D Designer from August 2020 to August 2021" />
+            <figcaption><div class="g-title">3D Designer recognition — Durbar Kandari</div><div class="g-meta">CERTIFICATE OF RECOGNITION · 2021</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/cert-acmi-volunteer.jpg" width="1280" height="964" loading="lazy" alt="Certificate of appreciation for volunteering at ACMI 2021, organised by the Department of Mechatronics Engineering, RUET" />
+            <figcaption><div class="g-title">Volunteer — ACMI 2021</div><div class="g-meta">CERTIFICATE OF APPRECIATION</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/cert-robotronics-volunteer.jpg" width="1280" height="943" loading="lazy" alt="Certificate of appreciation for volunteering at Robotronics 2.0, organised by the Department of Mechatronics Engineering, RUET" />
+            <figcaption><div class="g-title">Volunteer — Robotronics 2.0</div><div class="g-meta">CERTIFICATE OF APPRECIATION</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/cert-fusion360-prototyping.png" width="1186" height="893" loading="lazy" alt="PreXpert certificate of accomplishment for Design and Prototyping with Autodesk Fusion 360 and Cura, 2020" />
+            <figcaption><div class="g-title">Design &amp; Prototyping — Fusion 360 and Cura</div><div class="g-meta">PREXPERT · 2020</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/cert-digital-manufacturing.png" width="1169" height="833" loading="lazy" alt="Autodesk course certificate for Intro to Digital Manufacturing with Autodesk Fusion 360, completed via Coursera in 2020" />
+            <figcaption><div class="g-title">Intro to Digital Manufacturing — Fusion 360</div><div class="g-meta">AUTODESK · COURSERA · 2020</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/cert-everyday-leadership.png" width="1095" height="807" loading="lazy" alt="Certificate of achievement for Foundations of Everyday Leadership, 15 Day Development Program, 2020" />
+            <figcaption><div class="g-title">Foundations of Everyday Leadership</div><div class="g-meta">15 DAY DEVELOPMENT PROGRAM · 2020</div></figcaption>
+          </figure>
+          <figure class="g-item docs">
+            <img src="assets/cert-poster-banner-design.png" width="1210" height="879" loading="lazy" alt="Udemy certificate of completion for Poster and Banner Design for Beginners, April 2020" />
+            <figcaption><div class="g-title">Poster &amp; Banner Design for Beginners</div><div class="g-meta">UDEMY · 2020</div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ================= PUBLISH ================= -->
+      <section id="publish">
+        <div class="sec-head"><span class="sec-no">07</span><h2>Take this site live — free</h2></div>
+        <div class="sec-rule"></div>
+        <div class="publish">
+          <h3>Publish it on GitHub Pages in about five minutes</h3>
+          <p>This page is one HTML file plus an <code>assets</code> folder of images — the hero, your portrait, and all the gallery photos — no build step, no server, nothing to pay for. GitHub Pages hosts it free at <span class="mono" style="font-size:14px;">your-username.github.io</span>.</p>
+          <ol class="steps">
+            <li><b>Download the files.</b> Use the buttons below to save this page as <code>index.html</code>, plus the hero image <code>blueprint.webp</code> and your portrait <code>headshot.jpg</code>. The gallery photos live in the same <code>assets</code> folder — ask Muse for the full folder if you need those files too.</li>
+            <li><b>Create a repository.</b> Sign up for a free GitHub account if you don’t have one yet, then make a new public repo named <code>your-username.github.io</code>.</li>
+            <li><b>Upload.</b> Add <code>index.html</code> to the repo, and put all the images — hero, portrait, and every gallery photo — inside a folder named <code>assets</code>, keeping their file names exactly as they are.</li>
+            <li><b>Go live.</b> Settings → Pages → deploy from the <code>main</code> branch. Your site is live within a minute or two.</li>
+          </ol>
+          <button class="btn primary" id="dlBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            Download index.html
+          </button>
+          <a class="btn" href="assets/blueprint.webp" download="blueprint.webp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+            Download blueprint.webp
+          </a>
+          <a class="btn" href="assets/headshot.jpg" download="headshot.jpg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+            Download headshot.jpg
+          </a>
+          <p class="dl-note">The HTML is this exact page. It references every photo under <code>assets/</code> — upload the HTML together with the full <code>assets</code> folder and the site is complete.</p>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <div class="contact-band">
+        <div>
+          <h2>Let’s talk mechanical design &amp; VDC.</h2>
+          <p>I’m based in Calgary and currently a VDC Designer co-op at Modern Niagara. The fastest way to reach me is LinkedIn or email.</p>
+          <div class="contact-emails">
+            <a href="mailto:gulamrabbani3523@gmail.com">gulamrabbani3523@gmail.com <span class="label">Personal</span></a>
+            <a href="mailto:gulam.rabbani@ucalgary.ca">gulam.rabbani@ucalgary.ca <span class="label">UCalgary</span></a>
+          </div>
+        </div>
+        <a class="btn" href="https://www.linkedin.com/in/gulam-rabbani-174a261aa?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+        <a class="btn ghost" href="mailto:gulamrabbani3523@gmail.com">Email me</a>
+      </div>
+
+      <footer>
+        <span>© 2026 Gulam Rabbani · Calgary, Alberta</span>
+        <span class="mono">REVIT 2024 · NAVISWORKS · HVAC · PLUMBING</span>
+      </footer>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Full-size photo viewer">
+      <img id="lbImg" alt="" />
+      <p id="lbCap"></p>
+      <span class="lb-hint">Full original resolution · tap anywhere to close</span>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('dlBtn');
+        var toast = document.getElementById('toast');
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('show');
+          setTimeout(function () { toast.classList.remove('show'); }, 3400);
+        }
+        btn.addEventListener('click', function () {
+          try {
+            var html = '<!doctype html>\n' + document.documentElement.outerHTML;
+            var blob = new Blob([html], { type: 'text/html' });
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+            showToast('index.html downloaded — upload it to your GitHub repo to go live.');
+          } catch (e) {
+            showToast('Download didn’t work in this browser — ask Muse for the file instead.');
+          }
+        });
+
+        /* ---------- gallery lightbox: full original resolution ---------- */
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lbImg');
+        var lbCap = document.getElementById('lbCap');
+        function closeLb() {
+          lb.classList.remove('open');
+          lbImg.removeAttribute('src');
+          document.body.style.overflow = '';
+        }
+        document.querySelectorAll('.g-item img').forEach(function (img) {
+          img.addEventListener('click', function () {
+            var fig = img.closest('.g-item');
+            var title = fig ? fig.querySelector('.g-title') : null;
+            lbImg.src = img.getAttribute('src');
+            lbImg.alt = img.alt;
+            lbCap.textContent = title ? title.textContent : img.alt;
+            lb.classList.add('open');
+            document.body.style.overflow = 'hidden';
+          });
+        });
+        lb.addEventListener('click', closeLb);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+        });
+      })();
+    </script>
+  </body>
+</html>
